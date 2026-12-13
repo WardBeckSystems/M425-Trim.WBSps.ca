@@ -2,6 +2,7 @@
   "views": [
     {"view": "trim", "minModules": 10, "models": ["M425"]}
   ],
+  "rust": {"crates": ["wbs-m425"]},
   "api": [
     {"path": "/api/racks", "keys": ["modules", "racks"]}
   ]
