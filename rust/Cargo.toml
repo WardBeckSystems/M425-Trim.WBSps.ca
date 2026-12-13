@@ -1,0 +1,17 @@
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
+# The M425 Trim Module's DSP: gain, mute and polarity on 1 … 64 channels, every change on a 10 ms ramp.
+# Ward-Beck-Plugin-Core inserts wraps it as the insert "M425" (the Audio Tap's /api/racks, the XTM's wasm).
+# No workspace keys: Plugin-Core takes this crate by git URL, outside any workspace.
+[package]
+name = "wbs-m425"
+version = "26.12.13"
+edition = "2021"
+license = "Apache-2.0"
+description = "M425 Trim Module: gain -60 … +24 dB, MUTE and polarity per channel and ALL, 1 … 64 channels, 10 ms ramps"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde_json = "1"
