@@ -1,7 +1,7 @@
 # Trim.WBSps.ca
 
 The **M425 Trim Module** of the Ward-Beck XTM (PROCESSING → TRIM): gain, MUTE and polarity (Ø) on every channel of a
-flow, 1 … 64, and on ALL of them, as an insert on any flow in the Audio Tap. A rack of ten. New in 2026|59 (DSP audit of
+flow, 1 … 64, and on ALL of them, as an insert on any flow in the Audio Tap. A bucket of ten. New in 2026|59 (DSP audit of
 2026-12-13, [issue #129](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/129); was TRM-1), numbered in the
 M42x range beside the line amplifiers.
 
@@ -27,11 +27,11 @@ through zero; at the end of the ramp the gain is exact, so Ø at 0 dB gives −x
 |---|---|
 | [rust/src/lib.rs](rust/src/lib.rs) | `wbs-m425`: the DSP (`Trim`: process, settings, set, meters) and its known-answer tests |
 | [web/M425.ts](web/M425.ts) | the face, as data for the XTM's `src/modules/insert-rack.ts` |
-| [web/index.ts](web/index.ts) | the rack of ten (`TRIM_FACES`, `TrimView`) |
+| [web/index.ts](web/index.ts) | the bucket of ten (`TRIM_FACES`, `TrimView`) |
 | [web/trim.css](web/trim.css) | the channel picker |
 
 [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) `inserts` wraps the crate as the
-insert `M425` (the same DSP in the Tap's racks and in the XTM's WebAssembly); the
+insert `M425` (the same DSP in the Tap's buckets and in the XTM's WebAssembly); the
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs it (`apps/racks`, `/api/racks`),
 where this repo is also mounted at `modules/Trim.WBSps.ca`.
 
