@@ -11,7 +11,8 @@
       "engine": { "plugin": "racks", "device": "M425.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the source.",
+        "PUSH the bottom screw.",
+        "PICK the source at RECEIVER.",
         "PUSH the screw again to close it.",
         "PICK a channel, or ALL.",
         "TURN GAIN to line up the level.",
