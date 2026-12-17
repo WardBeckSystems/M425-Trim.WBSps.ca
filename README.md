@@ -75,7 +75,7 @@ through zero; at the end of the ramp the gain is exact, so Ø at 0 dB gives −x
 | M425 | in | any MXL flow (RECEIVER) | 1 … 64 | the rate of the flow |
 | M425 | out | `wbs-rack-m425`, named `<source>.Trimmed` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m425/gain_db` is `GetRacksM425GainDb` and `SetRacksM425GainDb`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m425/gain_db` is `GetRacksM425GainDb` and `SetRacksM425GainDb`; by OSC, the address `/racks/m425/gain_db`.
 <!-- /made:io -->
 
 ## API
