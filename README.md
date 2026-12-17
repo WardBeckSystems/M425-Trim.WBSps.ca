@@ -1,9 +1,9 @@
-# Trim.WBSps.ca
+# M425-Trim.WBSps.ca
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M425 Trim Module** | GAIN, MUTE AND POLARITY | [#trim](https://xtm.wbsps.ca/#trim) | new module | [wbs-m425](https://github.com/WardBeckSystems/Trim.WBSps.ca/tree/main/rust/src) |
+| **M425 Trim Module** | GAIN, MUTE AND POLARITY | [#trim](https://xtm.wbsps.ca/#trim) | new module | [wbs-m425](https://github.com/WardBeckSystems/M425-Trim.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 The **M425 Trim Module** of the Ward-Beck XTM (PROCESSING → TRIM): gain, MUTE and polarity (Ø) on every channel of a
@@ -153,7 +153,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-m425`](https://github.com/WardBeckSystems/Trim.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-m425`](https://github.com/WardBeckSystems/M425-Trim.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -191,7 +191,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-m425 = { git = "https://github.com/WardBeckSystems/Trim.WBSps.ca" }
+wbs-m425 = { git = "https://github.com/WardBeckSystems/M425-Trim.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
