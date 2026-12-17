@@ -38,8 +38,8 @@ Hold the model number M425 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#trim](https://xtm.wbsps.ca/#trim). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw to open RECEIVER.
-2. PICK the source at RECEIVER.
+1. PUSH the bottom screw. PICK the source.
+2. PUSH the screw again to close it.
 3. PICK a channel, or ALL.
 4. TURN GAIN to line up the level.
 5. PUSH Ø to flip the polarity.
