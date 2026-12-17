@@ -21,8 +21,9 @@ use serde_json::{json, Map, Value};
 
 /// The most channels a flow has. Why: the Tap's racks take 1 … 64 channels (wbs-rackio MAX_CHANNELS).
 pub const MAX_CH: usize = 64;
-/// The range of GAIN, dB. Why: the audit's item 2.6 ("GAIN −60 … +24 dB").
+/// The lowest GAIN, dB. Why: the audit's item 2.6 ("GAIN −60 … +24 dB").
 pub const GAIN_MIN_DB: f32 = -60.0;
+/// The highest GAIN, dB.
 pub const GAIN_MAX_DB: f32 = 24.0;
 /// The time of every gain change, s. Why: the M457 PreMix's 10 ms ramp; the issue's "gain changes ramp without a step".
 pub const RAMP_S: f32 = 0.01;
