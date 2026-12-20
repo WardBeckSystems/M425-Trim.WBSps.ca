@@ -7,7 +7,7 @@ answers:
 
 - **polarity_inverts_sample_exact**: Ø on channel 2 of 3 gives −x on it, x on the others, every sample; Ø on ALL then
   flips all three (channel 2 back to +x) once the 10 ms turn is over.
-- **a_gain_change_ramps_over_10_ms_without_a_step**: DC 1.0, 0 → −20 dB at 48 kHz: a straight line to 0.1 over 480
+- **a_gain_change_ramps_over_10_milliseconds_without_a_step**: DC 1.0, 0 → −20 dB at 48 kHz: a straight line to 0.1 over 480
   samples, no step larger than the line's, then exactly 0.1.
 - **mute_and_polarity_ramp_too**: MUTE goes to exactly 0 in 10 ms; Ø goes +1 → −1 through zero in 10 ms.
 - **all_adds_to_each_channel_and_mutes_all**, **settings_round_trip_whatever_the_key_order**,
