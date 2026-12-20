@@ -159,15 +159,15 @@ Crate [`wbs-m425`](https://github.com/WardBeckSystems/M425-Trim.WBSps.ca/tree/ma
 | Public item | What it does |
 |---|---|
 | `const MAX_CH: usize = 64` | The most channels a flow has. |
-| `const GAIN_MIN_DB: f32 = -60.0` | The lowest GAIN, dB. |
-| `const GAIN_MAX_DB: f32 = 24.0` | The highest GAIN, dB. |
-| `const RAMP_S: f32 = 0.01` | The time of every gain change, s. |
+| `const GAIN_MIN_DB: f32 = -60.0` | The lowest GAIN, decibels. |
+| `const GAIN_MAX_DB: f32 = 24.0` | The highest GAIN, decibels. |
+| `const RAMP_S: f32 = 0.01` | The time of every gain change, seconds. |
 | `struct Trim` | The M425: ALL, the 64 channels, the selection and the gains on their ramps. |
 | `fn new() -> Trim` (`Trim`) | A trim at unity on every channel, IN. |
-| `fn target(&self, c: usize) -> f32` (`Trim`) | Gives channel `c`'s signed gain as set: 0 when muted, else ±10^((ALL + channel dB)/20). |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`Trim`) | Runs one block: each channel times its gain, the gain moving on its ramp. |
+| `fn target(&self, channel: usize) -> f32` (`Trim`) | Gives channel `channel`'s signed gain as set: 0 when muted, else ±10^((ALL + channel decibels)/20). |
+| `fn process(&mut self, sample_rate: u32, channel_samples: &mut [&mut [f32]])` (`Trim`) | Runs one block: each channel times its gain, the gain moving on its ramp. |
 | `fn settings(&self) -> Value` (`Trim`) | Gives the settings (JSON). |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`Trim`) | Changes settings. |
+| `fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String>` (`Trim`) | Changes settings. |
 | `fn meters(&self) -> Value` (`Trim`) | Gives the meters. |
 
 Insert id: `M425`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `lamp`, `muted`, `inverted`, `now_db`.
@@ -176,7 +176,7 @@ Insert id: `M425`, in the list `MODULES` of [`wbs-inserts`](https://github.com/W
 
 | Export | File | What it is |
 |---|---|---|
-| `m425(id)` | [web/M425.ts](web/M425.ts) | Makes an M425 face with id `id`. |
+| `trimModuleFace(id)` | [web/M425.ts](web/M425.ts) | Makes an M425 face with id `id`. |
 | `const TRIM_FACES` | [web/index.ts](web/index.ts) | All the faces of the TRIM bucket, in bucket order. |
 | `class TrimView` | [web/index.ts](web/index.ts) | The TRIM view. |
 
@@ -198,13 +198,13 @@ wbs-m425 = { git = "https://github.com/WardBeckSystems/M425-Trim.WBSps.ca" }
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 
 ```rust
-//! Turns one channel down by 6 dB and flips its polarity with the M425 Trim Module.
+//! Turns one channel down by 6 decibels and flips its polarity with the M425 Trim Module.
 
 use wbs_m425::Trim;
 
 fn main() {
     let mut trim = Trim::new();
-    // sel: 0 = ALL, 1 … 64 = one channel; gain_db and invert go to that channel
+    // `sel`: 0 = ALL, 1 … 64 = one channel; `gain_db` and `invert` go to that channel
     trim.set(serde_json::json!({"sel": 1, "gain_db": -6.0, "invert": true}).as_object().unwrap()).unwrap();
     let (mut left, mut right) = ([0.5_f32; 480], [0.5_f32; 480]);
     trim.process(48_000, &mut [&mut left, &mut right]);
