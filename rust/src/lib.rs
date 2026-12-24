@@ -5,7 +5,7 @@
 //! Every channel (1 … 64) has its own GAIN (−60 … +24 decibels), MUTE and Ø (polarity); ALL is a master on top of them
 //! (its gain adds, its MUTE mutes every channel, its Ø flips every channel). Each channel's gain is one signed number,
 //! ±10^(decibels/20) or 0, and every change of it (a turn, MUTE, Ø) runs as a straight line over 10 milliseconds, as the M457
-//! PreMix's gains do (`PreMix.WBSps.ca/rust/src/worker.rs` RAMP_S): never a click, and Ø turns through zero. At
+//! PreMix's gains do (`PreMix.WBSps.ca/rust/src/worker.rs` RAMP_SECONDS): never a click, and Ø turns through zero. At
 //! the end of a ramp the gain is the exact target, so a channel with Ø and 0 decibels gives the negated sample, sample for sample.
 //!
 //! Settings (JSON (JavaScript Object Notation), as every insert of Ward-Beck-Plugin-Core/inserts):
@@ -20,13 +20,13 @@
 use serde_json::{json, Map, Value};
 
 /// The most channels a flow has. Why: the Tap's racks take 1 … 64 channels (wbs-rackio MAX_CHANNELS).
-pub const MAX_CH: usize = 64;
+pub const MOST_CHANNELS: usize = 64;
 /// The lowest GAIN, decibels. Why: the audit's item 2.6 ("GAIN −60 … +24 dB").
-pub const GAIN_MIN_DB: f32 = -60.0;
+pub const GAIN_LOWEST_DECIBELS: f32 = -60.0;
 /// The highest GAIN, decibels.
-pub const GAIN_MAX_DB: f32 = 24.0;
+pub const GAIN_HIGHEST_DECIBELS: f32 = 24.0;
 /// The time of every gain change, seconds. Why: the M457 PreMix's 10 millisecond ramp; the issue's "gain changes ramp without a step".
-pub const RAMP_S: f32 = 0.01;
+pub const RAMP_SECONDS: f32 = 0.01;
 
 /// One channel's (or ALL's) controls. Why: ALL and the 64 channels have the same three.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -45,7 +45,7 @@ impl Strip {
 pub struct Trim {
     insert: bool,
     all: Strip,
-    channels: [Strip; MAX_CH],
+    channels: [Strip; MOST_CHANNELS],
     selected: usize,
     /// Per channel: the gain now, the gain it goes to, the step per sample and the samples left on the ramp.
     now: Vec<f32>,
@@ -79,8 +79,8 @@ fn flag(key: &str, value: &Value) -> Result<bool, String> {
 /// Reads a list of up to 64 values with `each`. Why: the channels' own settings come back as lists from a save.
 fn list<Item>(key: &str, value: &Value, each: impl Fn(&Value) -> Result<Item, String>) -> Result<Vec<Item>, String> {
     let values = value.as_array().ok_or_else(|| format!("{key} must be a list"))?;
-    if values.len() > MAX_CH {
-        return Err(format!("{key} has {} values, at most {MAX_CH}", values.len()));
+    if values.len() > MOST_CHANNELS {
+        return Err(format!("{key} has {} values, at most {MOST_CHANNELS}", values.len()));
     }
     values.iter().map(each).collect()
 }
@@ -88,7 +88,7 @@ fn list<Item>(key: &str, value: &Value, each: impl Fn(&Value) -> Result<Item, St
 impl Trim {
     /// A trim at unity on every channel, IN. Why: Plugin-Core's ModuleDef makes each new rack module with it.
     pub fn new() -> Trim {
-        Trim { insert: true, all: Strip::UNITY, channels: [Strip::UNITY; MAX_CH], selected: 0, now: Vec::new(), to: Vec::new(), increment: Vec::new(), left: Vec::new(), rate: 0 }
+        Trim { insert: true, all: Strip::UNITY, channels: [Strip::UNITY; MOST_CHANNELS], selected: 0, now: Vec::new(), to: Vec::new(), increment: Vec::new(), left: Vec::new(), rate: 0 }
     }
 
     /// The strip the keys work on (ALL or one channel). Why: GAIN / MUTE / Ø follow the selection.
@@ -103,11 +103,11 @@ impl Trim {
     ///
     /// Why: one signed number per channel lets MUTE and Ø ramp the same way as GAIN.
     pub fn target(&self, channel: usize) -> f32 {
-        let strip = self.channels[channel.min(MAX_CH - 1)];
+        let strip = self.channels[channel.min(MOST_CHANNELS - 1)];
         if self.all.mute || strip.mute {
             return 0.0;
         }
-        let decibels = (self.all.gain_decibels + strip.gain_decibels).clamp(2.0 * GAIN_MIN_DB, 2.0 * GAIN_MAX_DB);
+        let decibels = (self.all.gain_decibels + strip.gain_decibels).clamp(2.0 * GAIN_LOWEST_DECIBELS, 2.0 * GAIN_HIGHEST_DECIBELS);
         let gain = 10f32.powf(decibels / 20.0);
         if self.all.invert != strip.invert { -gain } else { gain }
     }
@@ -119,7 +119,7 @@ impl Trim {
         if sample_rate == 0 || !self.insert {
             return;
         }
-        let channel_count = channel_samples.len().min(MAX_CH);
+        let channel_count = channel_samples.len().min(MOST_CHANNELS);
         // A new rate or a new number of channels: the gains start where they are set (no ramp from nothing).
         if sample_rate != self.rate || self.now.len() != channel_count {
             self.rate = sample_rate;
@@ -128,7 +128,7 @@ impl Trim {
             self.increment = vec![0.0; channel_count];
             self.left = vec![0; channel_count];
         }
-        let ramp = ((RAMP_S * sample_rate as f32).round() as u32).max(1);
+        let ramp = ((RAMP_SECONDS * sample_rate as f32).round() as u32).max(1);
         for (channel, samples) in channel_samples.iter_mut().enumerate().take(channel_count) {
             let target = self.target(channel);
             if target != self.to[channel] {
@@ -167,10 +167,10 @@ impl Trim {
     pub fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String> {
         let mut next = Trim { insert: self.insert, all: self.all, channels: self.channels, selected: self.selected, now: Vec::new(), to: Vec::new(), increment: Vec::new(), left: Vec::new(), rate: 0 };
         if let Some(value) = changes.get("sel") {
-            next.selected = number("sel", value, 0.0, MAX_CH as f32)?.round() as usize;
+            next.selected = number("sel", value, 0.0, MOST_CHANNELS as f32)?.round() as usize;
         }
         if let Some(value) = changes.get("ch_gain_db") {
-            for (channel, gain) in list("ch_gain_db", value, |item| number("ch_gain_db", item, GAIN_MIN_DB, GAIN_MAX_DB))?.into_iter().enumerate() { next.channels[channel].gain_decibels = gain; }
+            for (channel, gain) in list("ch_gain_db", value, |item| number("ch_gain_db", item, GAIN_LOWEST_DECIBELS, GAIN_HIGHEST_DECIBELS))?.into_iter().enumerate() { next.channels[channel].gain_decibels = gain; }
         }
         if let Some(value) = changes.get("ch_mute") {
             for (channel, mute) in list("ch_mute", value, |item| flag("ch_mute", item))?.into_iter().enumerate() { next.channels[channel].mute = mute; }
@@ -178,14 +178,14 @@ impl Trim {
         if let Some(value) = changes.get("ch_invert") {
             for (channel, invert) in list("ch_invert", value, |item| flag("ch_invert", item))?.into_iter().enumerate() { next.channels[channel].invert = invert; }
         }
-        if let Some(value) = changes.get("all_gain_db") { next.all.gain_decibels = number("all_gain_db", value, GAIN_MIN_DB, GAIN_MAX_DB)?; }
+        if let Some(value) = changes.get("all_gain_db") { next.all.gain_decibels = number("all_gain_db", value, GAIN_LOWEST_DECIBELS, GAIN_HIGHEST_DECIBELS)?; }
         if let Some(value) = changes.get("all_mute") { next.all.mute = flag("all_mute", value)?; }
         if let Some(value) = changes.get("all_invert") { next.all.invert = flag("all_invert", value)?; }
         for (key, value) in changes {
             match key.as_str() {
                 "sel" | "ch_gain_db" | "ch_mute" | "ch_invert" | "all_gain_db" | "all_mute" | "all_invert" => {}
                 "insert" => next.insert = flag(key, value)?,
-                "gain_db" => next.picked().gain_decibels = number(key, value, GAIN_MIN_DB, GAIN_MAX_DB)?,
+                "gain_db" => next.picked().gain_decibels = number(key, value, GAIN_LOWEST_DECIBELS, GAIN_HIGHEST_DECIBELS)?,
                 "mute" => next.picked().mute = flag(key, value)?,
                 "invert" => next.picked().invert = flag(key, value)?,
                 // read only: what the meters say
@@ -305,7 +305,7 @@ mod tests {
         assert!((trim.target(0) - 1.0).abs() < 1e-6);
         assert!((trim.target(1) - 10f32.powf(-6.0 / 20.0)).abs() < 1e-6);
         set(&mut trim, json!({"mute": true}));
-        assert!((0..MAX_CH).all(|channel| trim.target(channel) == 0.0));
+        assert!((0..MOST_CHANNELS).all(|channel| trim.target(channel) == 0.0));
         assert_eq!(trim.meters()["muted"], json!(true));
     }
 

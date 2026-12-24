@@ -158,10 +158,10 @@ Crate [`wbs-m425`](https://github.com/WardBeckSystems/M425-Trim.WBSps.ca/tree/ma
 
 | Public item | What it does |
 |---|---|
-| `const MAX_CH: usize = 64` | The most channels a flow has. |
-| `const GAIN_MIN_DB: f32 = -60.0` | The lowest GAIN, decibels. |
-| `const GAIN_MAX_DB: f32 = 24.0` | The highest GAIN, decibels. |
-| `const RAMP_S: f32 = 0.01` | The time of every gain change, seconds. |
+| `const MOST_CHANNELS: usize = 64` | The most channels a flow has. |
+| `const GAIN_LOWEST_DECIBELS: f32 = -60.0` | The lowest GAIN, decibels. |
+| `const GAIN_HIGHEST_DECIBELS: f32 = 24.0` | The highest GAIN, decibels. |
+| `const RAMP_SECONDS: f32 = 0.01` | The time of every gain change, seconds. |
 | `struct Trim` | The M425: ALL, the 64 channels, the selection and the gains on their ramps. |
 | `fn new() -> Trim` (`Trim`) | A trim at unity on every channel, IN. |
 | `fn target(&self, channel: usize) -> f32` (`Trim`) | Gives channel `channel`'s signed gain as set: 0 when muted, else ±10^((ALL + channel decibels)/20). |
