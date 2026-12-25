@@ -363,7 +363,7 @@ mod tests {
 
     #[test]
     fn fine_trimmers_work_on_left_and_right() {
-        // CH 4: the pair 3 and 4; L is channel 3, R channel 4. ALL: every left and every right channel.
+        // Channel 4: the pair 3 and 4; L is channel 3, R channel 4. ALL: every left and every right channel.
         let mut trim = Trim::new();
         set(&mut trim, json!({"sel": 4, "fine_left_db": 0.5, "fine_right_db": -0.25}));
         set(&mut trim, json!({"sel": 0, "fine_left_db": 0.1}));
