@@ -2,7 +2,8 @@
 
 ## Automated
 
-DSP, in the Audio Tap's workspace (where this repo is `modules/Trim.WBSps.ca`): `cargo test -p wbs-m425`. Known
+DSP (Digital Signal Processing), from the folder of this repository: `cargo test --manifest-path rust/Cargo.toml`.
+The workspace of the Audio Tap excludes this crate, thus `cargo test -p wbs-m425` does not find it there. Known
 answers:
 
 - **polarity_inverts_sample_exact**: Ø on channel 2 of 3 gives −x on it, x on the others, every sample; Ø on ALL then
@@ -33,3 +34,7 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM, PROCESSING → T
 3. ► to CH 2, press Ø: its lamp lights; on a stereo tone the sum of the two channels cancels.
 4. ◄ back to ALL, press MUTE: every channel goes silent in 10 ms; the MUTE lamp lights on every channel.
 5. IN off: straight through.
+
+## Last test by hand
+
+Not recorded.

@@ -233,7 +233,7 @@ npm install && npx vite
 - **As a face**: the XTM mounts this repo as `Trim.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
 
   ```ts
-  mountLazy(trimStageEl, () => import('../Trim.WBSps.ca/web'), (m, el) => new m.TrimView(el).build());
+  mountLazy(trimStageElement, () => import('../Trim.WBSps.ca/web'), (loaded, element) => new loaded.TrimView(element).build());
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->
@@ -267,6 +267,22 @@ node tools/module-test.mjs Trim.WBSps.ca
 insert `M425` (the same DSP in the Tap's buckets and in the XTM's WebAssembly); the
 [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs it (`apps/racks`, `/api/racks`),
 where this repo is also mounted at `modules/Trim.WBSps.ca`.
+
+## MIDI 2.0
+
+The draft profile is [midi/README.md](midi/README.md) and [midi/profile.json](midi/profile.json) (generated). The
+paths of this module start with `racks/m425/`. The profile is for the whole `racks` plugin (bucket CONTROL, profile
+`7D 00 00 13 01`), thus it also lists the other inserts. MIDI means Musical Instrument Digital Interface.
+
+## Install and deploy
+
+This repository does not install alone. The DSP (Digital Signal Processing) goes to the Audio Tap through the
+`wbs-inserts` crate of Ward-Beck-Plugin-Core, which takes `wbs-m425` by its git URL (Uniform Resource Locator).
+
+- **In the WBSps.ca workspace:** Cargo uses the local clone. Build the Audio Tap and start the new Tap.
+- **Outside it:** push the change, run `cargo update -p wbs-m425` in the Audio Tap, then build.
+- **Face and browser DSP:** the XTM build (`npm run build` in the XTM) contains them. The XTM maintainer publishes
+  the XTM with `python3 deploy.py`.
 
 ## Licence
 
