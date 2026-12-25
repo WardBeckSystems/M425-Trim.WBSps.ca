@@ -8,10 +8,15 @@
 //! PreMix's gains do (`PreMix.WBSps.ca/rust/src/worker.rs` RAMP_SECONDS): never a click, and Ø turns through zero. At
 //! the end of a ramp the gain is the exact target, so a channel with Ø and 0 decibels gives the negated sample, sample for sample.
 //!
+//! FINE L and FINE R are two trimmers, ±1 decibel, added on top of GAIN: on a channel they work on the pair that holds it
+//! (the odd channel is left, the even channel right); on ALL on every left and every right channel (user, 2026-12-25).
+//!
 //! Settings (JSON (JavaScript Object Notation), as every insert of Ward-Beck-Plugin-Core/inserts):
 //! - `insert` IN / OUT (OUT: straight through)
 //! - `sel` the channel the GAIN / MUTE / Ø keys work on: 0 = ALL, 1 … 64
 //! - `gain_db`, `mute`, `invert` of the selected channel (or of ALL)
+//! - `fine_left_db`, `fine_right_db` the trimmers of the selected pair (or of ALL)
+//! - `ch_fine_db`, `all_fine_left_db`, `all_fine_right_db`: every trimmer, for a save and a load
 //! - `ch_gain_db`, `ch_mute`, `ch_invert`: the 64 channels' own (lists), so a save and a load keep every channel
 //!
 //! Meters: `lamp` (IN), `muted` / `inverted` (lamps: the selected channel or ALL is muted / flipped), `now_db` (the
@@ -25,6 +30,8 @@ pub const MOST_CHANNELS: usize = 64;
 pub const GAIN_LOWEST_DECIBELS: f32 = -60.0;
 /// The highest GAIN, decibels.
 pub const GAIN_HIGHEST_DECIBELS: f32 = 24.0;
+/// The most a FINE trimmer adds or takes away, decibels. Why: a fine adjustment beside the coarse GAIN.
+pub const FINE_MOST_DECIBELS: f32 = 1.0;
 /// The time of every gain change, seconds. Why: the M457 PreMix's 10 millisecond ramp; the issue's "gain changes ramp without a step".
 pub const RAMP_SECONDS: f32 = 0.01;
 
@@ -46,6 +53,9 @@ pub struct Trim {
     insert: bool,
     all: Strip,
     channels: [Strip; MOST_CHANNELS],
+    /// ALL's FINE trimmers (left, right) and each channel's own, decibels.
+    all_fine: [f32; 2],
+    fine: [f32; MOST_CHANNELS],
     selected: usize,
     /// Per channel: the gain now, the gain it goes to, the step per sample and the samples left on the ramp.
     now: Vec<f32>,
@@ -88,7 +98,7 @@ fn list<Item>(key: &str, value: &Value, each: impl Fn(&Value) -> Result<Item, St
 impl Trim {
     /// A trim at unity on every channel, IN. Why: Plugin-Core's ModuleDef makes each new rack module with it.
     pub fn new() -> Trim {
-        Trim { insert: true, all: Strip::UNITY, channels: [Strip::UNITY; MOST_CHANNELS], selected: 0, now: Vec::new(), to: Vec::new(), increment: Vec::new(), left: Vec::new(), rate: 0 }
+        Trim { insert: true, all: Strip::UNITY, channels: [Strip::UNITY; MOST_CHANNELS], all_fine: [0.0; 2], fine: [0.0; MOST_CHANNELS], selected: 0, now: Vec::new(), to: Vec::new(), increment: Vec::new(), left: Vec::new(), rate: 0 }
     }
 
     /// The strip the keys work on (ALL or one channel). Why: GAIN / MUTE / Ø follow the selection.
@@ -99,6 +109,15 @@ impl Trim {
         if self.selected == 0 { &self.all } else { &self.channels[self.selected - 1] }
     }
 
+    /// Gives the FINE trimmers (left, right) of the selection: ALL's, or those of the pair that holds the channel.
+    fn picked_fine(&self) -> [f32; 2] {
+        if self.selected == 0 {
+            return self.all_fine;
+        }
+        let left = (self.selected - 1) / 2 * 2;
+        [self.fine[left], self.fine[left + 1]]
+    }
+
     /// Gives channel `channel`'s signed gain as set: 0 when muted, else ±10^((ALL + channel decibels)/20).
     ///
     /// Why: one signed number per channel lets MUTE and Ø ramp the same way as GAIN.
@@ -107,7 +126,8 @@ impl Trim {
         if self.all.mute || strip.mute {
             return 0.0;
         }
-        let decibels = (self.all.gain_decibels + strip.gain_decibels).clamp(2.0 * GAIN_LOWEST_DECIBELS, 2.0 * GAIN_HIGHEST_DECIBELS);
+        let channel = channel.min(MOST_CHANNELS - 1);
+        let decibels = (self.all.gain_decibels + strip.gain_decibels).clamp(2.0 * GAIN_LOWEST_DECIBELS, 2.0 * GAIN_HIGHEST_DECIBELS) + self.all_fine[channel % 2] + self.fine[channel];
         let gain = 10f32.powf(decibels / 20.0);
         if self.all.invert != strip.invert { -gain } else { gain }
     }
@@ -151,7 +171,9 @@ impl Trim {
     /// read them.
     pub fn settings(&self) -> Value {
         let picked = self.picked_strip();
+        let [fine_left, fine_right] = self.picked_fine();
         json!({
+            "fine_left_db": fine_left, "fine_right_db": fine_right, "all_fine_left_db": self.all_fine[0], "all_fine_right_db": self.all_fine[1], "ch_fine_db": self.fine.to_vec(),
             "insert": self.insert, "sel": self.selected, "gain_db": picked.gain_decibels, "mute": picked.mute, "invert": picked.invert,
             "all_gain_db": self.all.gain_decibels, "all_mute": self.all.mute, "all_invert": self.all.invert,
             "ch_gain_db": self.channels.iter().map(|strip| strip.gain_decibels).collect::<Vec<_>>(),
@@ -165,7 +187,7 @@ impl Trim {
     ///
     /// Why: a load sets the whole saved map at once; GAIN must land on the channel that was selected.
     pub fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String> {
-        let mut next = Trim { insert: self.insert, all: self.all, channels: self.channels, selected: self.selected, now: Vec::new(), to: Vec::new(), increment: Vec::new(), left: Vec::new(), rate: 0 };
+        let mut next = Trim { insert: self.insert, all: self.all, channels: self.channels, all_fine: self.all_fine, fine: self.fine, selected: self.selected, now: Vec::new(), to: Vec::new(), increment: Vec::new(), left: Vec::new(), rate: 0 };
         if let Some(value) = changes.get("sel") {
             next.selected = number("sel", value, 0.0, MOST_CHANNELS as f32)?.round() as usize;
         }
@@ -181,9 +203,20 @@ impl Trim {
         if let Some(value) = changes.get("all_gain_db") { next.all.gain_decibels = number("all_gain_db", value, GAIN_LOWEST_DECIBELS, GAIN_HIGHEST_DECIBELS)?; }
         if let Some(value) = changes.get("all_mute") { next.all.mute = flag("all_mute", value)?; }
         if let Some(value) = changes.get("all_invert") { next.all.invert = flag("all_invert", value)?; }
+        let fine = |key: &str, value: &Value| number(key, value, -FINE_MOST_DECIBELS, FINE_MOST_DECIBELS);
+        if let Some(value) = changes.get("ch_fine_db") {
+            for (channel, decibels) in list("ch_fine_db", value, |item| fine("ch_fine_db", item))?.into_iter().enumerate() { next.fine[channel] = decibels; }
+        }
+        if let Some(value) = changes.get("all_fine_left_db") { next.all_fine[0] = fine("all_fine_left_db", value)?; }
+        if let Some(value) = changes.get("all_fine_right_db") { next.all_fine[1] = fine("all_fine_right_db", value)?; }
+        for (side, key) in ["fine_left_db", "fine_right_db"].into_iter().enumerate() {
+            let Some(value) = changes.get(key) else { continue };
+            let decibels = fine(key, value)?;
+            if next.selected == 0 { next.all_fine[side] = decibels; } else { next.fine[(next.selected - 1) / 2 * 2 + side] = decibels; }
+        }
         for (key, value) in changes {
             match key.as_str() {
-                "sel" | "ch_gain_db" | "ch_mute" | "ch_invert" | "all_gain_db" | "all_mute" | "all_invert" => {}
+                "sel" | "ch_fine_db" | "all_fine_left_db" | "all_fine_right_db" | "fine_left_db" | "fine_right_db" | "ch_gain_db" | "ch_mute" | "ch_invert" | "all_gain_db" | "all_mute" | "all_invert" => {}
                 "insert" => next.insert = flag(key, value)?,
                 "gain_db" => next.picked().gain_decibels = number(key, value, GAIN_LOWEST_DECIBELS, GAIN_HIGHEST_DECIBELS)?,
                 "mute" => next.picked().mute = flag(key, value)?,
@@ -196,6 +229,8 @@ impl Trim {
         self.insert = next.insert;
         self.all = next.all;
         self.channels = next.channels;
+        self.all_fine = next.all_fine;
+        self.fine = next.fine;
         self.selected = next.selected;
         Ok(())
     }
@@ -324,6 +359,22 @@ mod tests {
         assert_eq!(loaded_trim.all.gain_decibels, 2.0);
         assert_eq!(loaded_trim.channels[2], Strip { gain_decibels: -12.5, mute: false, invert: true });
         assert!(loaded_trim.channels[8].mute);
+    }
+
+    #[test]
+    fn fine_trimmers_work_on_left_and_right() {
+        // CH 4: the pair 3 and 4; L is channel 3, R channel 4. ALL: every left and every right channel.
+        let mut trim = Trim::new();
+        set(&mut trim, json!({"sel": 4, "fine_left_db": 0.5, "fine_right_db": -0.25}));
+        set(&mut trim, json!({"sel": 0, "fine_left_db": 0.1}));
+        assert!((trim.target(2) - 10f32.powf(0.6 / 20.0)).abs() < 1e-6);
+        assert!((trim.target(3) - 10f32.powf(-0.25 / 20.0)).abs() < 1e-6);
+        assert!((trim.target(0) - 10f32.powf(0.1 / 20.0)).abs() < 1e-6);
+        assert!((trim.target(1) - 1.0).abs() < 1e-6);
+        let mut loaded = Trim::new();
+        loaded.set(trim.settings().as_object().unwrap()).unwrap();
+        assert_eq!(loaded.settings(), trim.settings());
+        assert!(trim.set(json!({"fine_left_db": 2.0}).as_object().unwrap()).is_err());
     }
 
     #[test]

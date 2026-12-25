@@ -5,6 +5,7 @@
  *
  *   ◄ ALL ►   the red screen: which channel the keys below work on (`ALL`, `CH 1` … `CH 64`)
  *   `+0.0 dB` the gain of that channel (ALL included), MUTE when it is muted
+ *   L · R     FINE trimmers, ±1 decibel in steps of 0.01, on top of GAIN: the left and right channel of the selected pair (or of ALL)
  *   GAIN      −60 … +24 decibels          MUTE · Ø   latching keys, their lamps lit while the channel is muted / flipped
  *   the output's square VU (Volume Unit)  IN         the red key: in / out (out: straight through)
  *
@@ -19,6 +20,8 @@ import { dotName } from '../../src/views/xtm/lib/dot-name';
 
 /** The width of the panel and its centre line, millimetres; the MUTE and Ø columns. Why: one module wide, as the M466. */
 const PANEL_WIDTH = 55.49, CENTRE = PANEL_WIDTH / 2, MUTE_COLUMN = 15, POLARITY_COLUMN = 40.5;
+/** The columns of the FINE L and FINE R trimmers, outside the GAIN scale. */
+const TRIMMER_LEFT = 7, TRIMMER_RIGHT = PANEL_WIDTH - 7;
 
 /** The M425 panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
@@ -28,6 +31,10 @@ const PANEL: Panel = {
     { kind: 'html', key: 'gain', at: [CENTRE, 170], w: 52 },
     { kind: 'knob', key: 'gain_db', label: 'GAIN', at: [CENTRE, 140], d: 18, barrel: true, min: -60, max: 24, step: 0.5, unit: 'dB', ticks: 8, scale: [[-60, '-60'], [-40, '-40'], [-20, '-20'], [0, '0'], [24, '+24']] },
     { kind: 'text', at: [CENTRE, 119], s: 'GAIN dB' },
+    { kind: 'knob', key: 'fine_left_db', label: 'FINE L', at: [TRIMMER_LEFT, 122], d: 8, min: -1, max: 1, step: 0.01, unit: 'dB', scale: [] },
+    { kind: 'text', at: [TRIMMER_LEFT, 115], s: 'L', size: 2.6 },
+    { kind: 'knob', key: 'fine_right_db', label: 'FINE R', at: [TRIMMER_RIGHT, 122], d: 8, min: -1, max: 1, step: 0.01, unit: 'dB', scale: [] },
+    { kind: 'text', at: [TRIMMER_RIGHT, 115], s: 'R', size: 2.6 },
     { kind: 'led', label: 'MUTE (the channel is muted)', at: [MUTE_COLUMN, 108], colour: 'red', meter: 'muted' },
     { kind: 'wire', from: [MUTE_COLUMN, 108], to: [MUTE_COLUMN, 99] },
     { kind: 'push', key: 'mute', label: 'MUTE', at: [MUTE_COLUMN, 99], d: 9, colour: 'yellow' },
@@ -38,8 +45,9 @@ const PANEL: Panel = {
     { kind: 'text', at: [POLARITY_COLUMN, 91.5], s: 'Ø', size: 2.6 },
     // the output's small square VU, the module's width
     { kind: 'vu', at: [CENTRE, 64], w: 46, h: 32, meter: 'vu', square: true },
-    { kind: 'led', label: 'IN', at: [CENTRE, 46], colour: 'red', meter: 'lamp' },
-    { kind: 'wire', from: [CENTRE, 46], to: [CENTRE, 34] },
+    // the IN lamp to the right of its key (user, 2026-12-25)
+    { kind: 'led', label: 'IN', at: [CENTRE + 11, 34], colour: 'red', meter: 'lamp' },
+    { kind: 'wire', from: [CENTRE + 11, 34], to: [CENTRE, 34] },
     { kind: 'push', key: 'insert', label: 'IN (lit: trimmed)', at: [CENTRE, 34], d: 9, colour: 'red' },
     // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the M466's `EQ` / `INS`)
     keyName('TRIM', [CENTRE, 34]),
@@ -58,6 +66,8 @@ const step = (id: string, by: number) =>
 export function trimModuleFace(id: string): InsertFace {
   return {
     id, label: 'TRIM', groups: [], panel: PANEL,
+    // The FINE trimmers rest in the middle, also before a Tap sends them.
+    initial: { fine_left_db: 0, fine_right_db: 0 },
     // The VU off the output (0 VU = −20 decibels full scale, as the M466S's).
     meters: (live) => (live ? { ...live.meters, vu: Math.max(-120, ...(live.out_dbfs ?? [])) + 20 } : {}),
     html: (settings: Record<string, Setting>) => {
