@@ -36,8 +36,6 @@
         {
           "path": "racks/m425/all_gain_db",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         },
@@ -52,8 +50,6 @@
         {
           "path": "racks/m425/gain_db",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         },
@@ -108,8 +104,6 @@
         {
           "path": "racks/m425/sel",
           "kind": "number",
-          "min": -1000000000.0,
-          "max": 1000000000.0,
           "step": 0.0,
           "unit": ""
         }
