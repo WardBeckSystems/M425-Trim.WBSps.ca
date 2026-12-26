@@ -4,7 +4,7 @@
   "path": "Trim.WBSps.ca",
   "shell": {
     "repository": "https://github.com/WardBeckSystems/XTM.WBSps.ca.git",
-    "commit": "d6bb603da94eafe1633290806fcf0393c4f49f31"
+    "commit": "a9f051b65b3c317d087279e534c4ec13c90a34f0"
   },
   "takes": {
     "shell": [
