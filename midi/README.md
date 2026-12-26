@@ -19,9 +19,13 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 
 | Parameter | Kind |
 |---|---|
+| `racks/m425/all_fine_left_db` | number |
+| `racks/m425/all_fine_right_db` | number |
 | `racks/m425/all_gain_db` | number |
 | `racks/m425/all_invert` | bool |
 | `racks/m425/all_mute` | bool |
+| `racks/m425/fine_left_db` | number |
+| `racks/m425/fine_right_db` | number |
 | `racks/m425/gain_db` | number |
 | `racks/m425/insert` | bool |
 | `racks/m425/invert` | bool |

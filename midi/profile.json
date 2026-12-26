@@ -34,10 +34,28 @@
       ],
       "parameters": [
         {
+          "path": "racks/m425/all_fine_left_db",
+          "kind": "number",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.05,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m425/all_fine_right_db",
+          "kind": "number",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.05,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m425/all_gain_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -60.0,
+          "max": 24.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m425/all_invert",
@@ -48,10 +66,28 @@
           "kind": "bool"
         },
         {
+          "path": "racks/m425/fine_left_db",
+          "kind": "number",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.05,
+          "unit": "dB"
+        },
+        {
+          "path": "racks/m425/fine_right_db",
+          "kind": "number",
+          "min": -1.0,
+          "max": 1.0,
+          "step": 0.05,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m425/gain_db",
           "kind": "number",
-          "step": 0.0,
-          "unit": ""
+          "min": -60.0,
+          "max": 24.0,
+          "step": 0.1,
+          "unit": "dB"
         },
         {
           "path": "racks/m425/insert",
@@ -104,7 +140,9 @@
         {
           "path": "racks/m425/sel",
           "kind": "number",
-          "step": 0.0,
+          "min": 0.0,
+          "max": 64.0,
+          "step": 1.0,
           "unit": ""
         }
       ]
