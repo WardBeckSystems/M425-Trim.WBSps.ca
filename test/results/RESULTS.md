@@ -6,11 +6,11 @@ Written by a real run of the tests (tools/proofs.mjs, format 1). Do not edit. A 
 
 | Check | Result | Date (UTC) | Fingerprint | XTM commit | Note |
 |---|---|---|---|---|---|
-| api | SKIPPED | 2026-12-26T13:34:23Z | 7ba3871adfce | ec40e7198b | --no-api |
-| checks | SKIPPED | 2026-12-26T13:34:23Z | 7ba3871adfce | ec40e7198b | none listed |
+| api | SKIPPED | 2026-12-26T18:29:39Z | 92c43c9e3e90 | e5939b927b | --no-api |
+| checks | SKIPPED | 2026-12-26T18:29:39Z | 92c43c9e3e90 | e5939b927b | none listed |
 | face | PASS | 2026-12-26T09:11:55Z | 3c3de6f8699d | a9f051b65b | trim 10 modules |
-| golden | PASS | 2026-12-26T13:34:23Z | 7ba3871adfce | ec40e7198b | 1 view(s) as stored |
-| links | PASS | 2026-12-26T13:34:23Z | 7ba3871adfce | ec40e7198b | 4 pages, 26 links, external skipped |
-| rust | SKIPPED | 2026-12-26T13:34:23Z | 7ba3871adfce | ec40e7198b | --no-rust |
+| golden | PASS | 2026-12-26T18:29:39Z | 92c43c9e3e90 | e5939b927b | 1 view(s) as stored |
+| links | PASS | 2026-12-26T18:29:39Z | 92c43c9e3e90 | e5939b927b | 4 pages, 26 links, external skipped |
+| rust | SKIPPED | 2026-12-26T18:29:39Z | 92c43c9e3e90 | e5939b927b | --no-rust |
 
 Tool versions of the last run: {"node":"24.11","chrome":"159","vite":"8.3.8"}
