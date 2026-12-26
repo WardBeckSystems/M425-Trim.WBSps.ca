@@ -2,6 +2,10 @@
 
 ## Automated
 
+From a clone of this repository alone: `node test/run.mjs` (it fetches the shell that
+[module-interface.json](module-interface.json) names and writes `test/results/`; the guide is "Test a module" in the XTM's
+[docs/SDK.md](https://github.com/WardBeckSystems/XTM.WBSps.ca/blob/main/docs/SDK.md#test-a-module)).
+
 DSP (Digital Signal Processing), from the folder of this repository: `cargo test --manifest-path rust/Cargo.toml`.
 The workspace of the Audio Tap excludes this crate, thus `cargo test -p wbs-m425` does not find it there. Known
 answers:
