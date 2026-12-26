@@ -22,12 +22,12 @@ Face, from the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.
 node tools/module-test.mjs Trim.WBSps.ca
 ```
 
-It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM opened headless on PROCESSING → TRIM
+It runs what [test/module-test.json](test/module-test.json) lists: links, the XTM opened headless on DYNAMICS → TRIM
 (ten modules, M425 shown, nothing spilling out of a module), and `/api/racks` when the Tap answers.
 
 ## By hand
 
-Start the Audio Tap (`http://localhost:8467`) and open the XTM, PROCESSING → TRIM.
+Start the Audio Tap (`http://localhost:8467`) and open the XTM, DYNAMICS → TRIM.
 
 1. On an M425 pick a flow on the RECEIVER. The VU follows its output.
 2. Turn GAIN: the gain screen follows to 0.5 dB; no click while turning.

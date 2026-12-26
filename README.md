@@ -6,7 +6,7 @@
 | **M425 Trim Module** | GAIN, MUTE AND POLARITY | [#trim](https://xtm.wbsps.ca/#trim) | new module | [wbs-m425](https://github.com/WardBeckSystems/M425-Trim.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
-The **M425 Trim Module** of the Ward-Beck XTM (PROCESSING → TRIM): gain, MUTE and polarity (Ø) on every channel of a
+The **M425 Trim Module** of the Ward-Beck XTM (DYNAMICS → TRIM): gain, MUTE and polarity (Ø) on every channel of a
 flow, 1 … 64, and on ALL of them, as an insert on any flow in the Audio Tap. A bucket of ten. New in 2026|59 (DSP audit of
 2026-12-13, [issue #129](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/129); was TRM-1), numbered in the
 M42x range beside the line amplifiers.

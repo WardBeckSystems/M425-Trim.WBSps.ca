@@ -1,6 +1,6 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The TRIM rack (PROCESSING → TRIM): ten M425 Trim Modules, each an insert on any flow (DSP (Digital Signal Processing) audit 2026-12-13, issue
+ * The TRIM rack (DYNAMICS → TRIM): ten M425 Trim Modules, each an insert on any flow (DSP (Digital Signal Processing) audit 2026-12-13, issue
  * #129: "Line up a feed, flip a microphone's polarity, mute a group of channels, in the Tap"). The DSP is this repository's
  * rust/ (wbs-m425), wrapped as the insert "M425" in Ward-Beck-Plugin-Core/inserts and run by the Audio Tap
  * (/api/racks); its output flow is `<source>.Trimmed`.
@@ -20,9 +20,9 @@ export const TRIM_FACES: InsertFace[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((cop
 
 /** The TRIM view. Why: src/app.ts builds each footer view through one class with `build()`. */
 export class TrimView {
-  constructor(private el: HTMLElement) {}
+  constructor(private element: HTMLElement) {}
   build(): this {
-    new InsertRack(this.el, TRIM_FACES, 'TRM').build();
+    new InsertRack(this.element, TRIM_FACES, 'TRM').build();
     return this;
   }
 }
