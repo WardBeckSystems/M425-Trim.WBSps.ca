@@ -5,7 +5,8 @@
  *
  *   ◄ ALL ►   the red screen: which channel the keys below work on (`ALL`, `CH 1` … `CH 64`)
  *   `+0.0 dB` the gain of that channel (ALL included), MUTE when it is muted
- *   L · R     FINE trimmers, ±1 decibel in steps of 0.01, on top of GAIN: the left and right channel of the selected pair (or of ALL)
+ *   L · R     FINE ten-turn trimmer pots, ±1 decibel in steps of 0.01, on top of GAIN: the left and right channel of the
+ *             selected pair (or of ALL). The gain screen shows the value while one turns (`L +0.25`); double-click: centre
  *   GAIN      −60 … +24 decibels          MUTE · Ø   latching keys, their lamps lit while the channel is muted / flipped
  *   the output's square VU (Volume Unit)  IN         the red key: in / out (out: straight through)
  *
@@ -23,6 +24,13 @@ const PANEL_WIDTH = 55.49, CENTRE = PANEL_WIDTH / 2, MUTE_COLUMN = 15, POLARITY_
 /** The columns of the FINE L and FINE R trimmers, outside the GAIN scale. */
 const TRIMMER_LEFT = 7, TRIMMER_RIGHT = PANEL_WIDTH - 7;
 
+/** The turns of the FINE trimmers from end to end. */
+const TRIMMER_TURNS = 10;
+/** Gives the value of a FINE trimmer: its sign and two decimals, one for each step. */
+const trimText = (decibels: number) => `${decibels > 0 ? '+' : decibels < 0 ? '-' : ' '}${Math.abs(decibels).toFixed(2)}`;
+/** The settings of the FINE trimmers and the letter that the screen shows before each value. */
+const TRIMMER_LETTERS: Record<string, string> = { fine_left_db: 'L', fine_right_db: 'R' };
+
 /** The M425 panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
   w: PANEL_WIDTH, top: 196, bottom: 20,
@@ -31,9 +39,9 @@ const PANEL: Panel = {
     { kind: 'html', key: 'gain', at: [CENTRE, 170], w: 52 },
     { kind: 'knob', key: 'gain_db', label: 'GAIN', at: [CENTRE, 140], d: 18, barrel: true, min: -60, max: 24, step: 0.5, unit: 'dB', ticks: 8, scale: [[-60, '-60'], [-40, '-40'], [-20, '-20'], [0, '0'], [24, '+24']] },
     { kind: 'text', at: [CENTRE, 119], s: 'GAIN dB' },
-    { kind: 'knob', key: 'fine_left_db', label: 'FINE L', at: [TRIMMER_LEFT, 122], d: 8, min: -1, max: 1, step: 0.01, unit: 'dB', scale: [] },
+    { kind: 'knob', key: 'fine_left_db', label: 'FINE L', at: [TRIMMER_LEFT, 122], d: 8, min: -1, max: 1, step: 0.01, unit: 'dB', scale: [], fmt: trimText, trimmer: { turns: TRIMMER_TURNS, screen: 'gain' } },
     { kind: 'text', at: [TRIMMER_LEFT, 115], s: 'L', size: 2.6 },
-    { kind: 'knob', key: 'fine_right_db', label: 'FINE R', at: [TRIMMER_RIGHT, 122], d: 8, min: -1, max: 1, step: 0.01, unit: 'dB', scale: [] },
+    { kind: 'knob', key: 'fine_right_db', label: 'FINE R', at: [TRIMMER_RIGHT, 122], d: 8, min: -1, max: 1, step: 0.01, unit: 'dB', scale: [], fmt: trimText, trimmer: { turns: TRIMMER_TURNS, screen: 'gain' } },
     { kind: 'text', at: [TRIMMER_RIGHT, 115], s: 'R', size: 2.6 },
     { kind: 'led', label: 'MUTE (the channel is muted)', at: [MUTE_COLUMN, 108], colour: 'red', meter: 'muted' },
     { kind: 'wire', from: [MUTE_COLUMN, 108], to: [MUTE_COLUMN, 99] },
@@ -70,15 +78,18 @@ export function trimModuleFace(id: string): InsertFace {
     initial: { fine_left_db: 0, fine_right_db: 0 },
     // The VU off the output (0 VU = −20 decibels full scale, as the M466S's).
     meters: (live) => (live ? { ...live.meters, vu: Math.max(-120, ...(live.out_dbfs ?? [])) + 20 } : {}),
-    html: (settings: Record<string, Setting>) => {
+    html: (settings: Record<string, Setting>, adjusting?: string) => {
       const selection = Math.round(+(settings.sel ?? 0));
       const all = selection === 0;
       // The whole gain of a channel: ALL's added (the DSP's target()); MUTE when it or ALL is muted.
       const whole = +(settings.gain_db ?? 0) + (all ? 0 : +(settings.all_gain_db ?? 0));
       const muted = !!settings.mute || (!all && !!settings.all_mute);
+      // While a FINE trimmer turns, the gain screen shows that trimmer.
+      const letter = adjusting ? TRIMMER_LETTERS[adjusting] : undefined;
+      const reading = letter ? `${letter} ${trimText(+(settings[adjusting!] ?? 0))}` : muted ? 'MUTE' : decibelText(whole);
       return {
         sel: `<div class="trm-sel">${step(id, -1)}${dotName(selectionName(selection), 5, 'trm-dm')}${step(id, 1)}</div>`,
-        gain: dotName(muted ? 'MUTE' : decibelText(whole), 8, 'trm-dm'),
+        gain: dotName(reading, 8, 'trm-dm'),
       };
     },
   };
