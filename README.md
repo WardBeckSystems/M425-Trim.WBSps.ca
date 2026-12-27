@@ -58,6 +58,7 @@ flow, and ◄ ► for one channel. Set the level with a tone: 0 VU is −20 dBFS
 | ◄ screen ► | the channel the keys work on: ALL, CH 1 … CH 64 (red dot matrix) |
 | gain screen | the channel's whole gain (ALL added), or MUTE |
 | GAIN | −60 … +24 dB |
+| L, R (ten-turn trimmer pots) | fine gain of the left and right channel, ±1 dB in steps of 0.01 dB. Drag or wheel turns the screw, double-click centres it; the gain screen shows the value while it turns |
 | MUTE, Ø | latching keys; their lamps light while the channel (or ALL) is muted / flipped |
 | VU | the output, square VU (0 VU = −20 dBFS) |
 | IN (the red key TRIM) | in / out (out: straight through) |

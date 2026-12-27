@@ -38,6 +38,8 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM, DYNAMICS → TRI
 3. ► to CH 2, press Ø: its lamp lights; on a stereo tone the sum of the two channels cancels.
 4. ◄ back to ALL, press MUTE: every channel goes silent in 10 ms; the MUTE lamp lights on every channel.
 5. IN off: straight through.
+6. Turn the L screw with the wheel: its slot turns, the gain screen reads `L +0.01` and then the gain again. Drag it from
+   end to end: ten turns. Double-click: centre, 0.00.
 
 ## Last test by hand
 
