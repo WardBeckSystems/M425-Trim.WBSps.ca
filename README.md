@@ -58,6 +58,7 @@ flow, and ◄ ► for one channel. Set the level with a tone: 0 VU is −20 dBFS
 | ◄ screen ► | the channel the keys work on: ALL, CH 1 … CH 64 (red dot matrix) |
 | gain screen | the channel's whole gain (ALL added), or MUTE |
 | GAIN | −60 … +24 dB |
+| L, R (ten-turn trimmer pots) | fine gain of the left and right channel, ±1 dB in steps of 0.01 dB. With a mouse, drag or wheel turns the screw and double-click centres it. A finger or pen opens the XTM's full-screen bar graph instead (touch again to set the value). The gain screen shows the value while it turns, and for 1.5 s after the last change |
 | MUTE, Ø | latching keys; their lamps light while the channel (or ALL) is muted / flipped |
 | VU | the output, square VU (0 VU = −20 dBFS) |
 | IN (the red key TRIM) | in / out (out: straight through) |
