@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -144,6 +145,174 @@
           "max": 64.0,
           "step": 1.0,
           "unit": ""
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M425/input",
+          "label": "INPUT",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M425/chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m425/on"
+          ]
+        },
+        {
+          "name": "M425/pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "parameters": [
+            "racks/m425/pre_gain_db"
+          ]
+        },
+        {
+          "name": "M425/drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m425/pre_drive"
+          ]
+        },
+        {
+          "name": "M425/in_switch",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m425/insert"
+          ]
+        },
+        {
+          "name": "M425/select",
+          "label": "CHANNEL SELECT",
+          "role": "control",
+          "parameters": [
+            "racks/m425/sel"
+          ]
+        },
+        {
+          "name": "M425/strips",
+          "label": "STRIP SETTINGS",
+          "role": "store",
+          "parameters": [
+            "racks/m425/gain_db",
+            "racks/m425/mute",
+            "racks/m425/invert",
+            "racks/m425/all_gain_db",
+            "racks/m425/all_mute",
+            "racks/m425/all_invert"
+          ]
+        },
+        {
+          "name": "M425/ramp",
+          "label": "10 MS RAMP",
+          "role": "control",
+          "parameters": []
+        },
+        {
+          "name": "M425/gain",
+          "label": "CHANNEL GAIN",
+          "role": "gain",
+          "parameters": []
+        },
+        {
+          "name": "M425/meter",
+          "label": "STATUS",
+          "role": "meter",
+          "parameters": []
+        },
+        {
+          "name": "M425/drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "parameters": [
+            "racks/m425/out_drive"
+          ]
+        },
+        {
+          "name": "M425/trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m425/out_db"
+          ]
+        },
+        {
+          "name": "M425/output",
+          "label": "OUTPUT",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M425/input",
+          "destination": "M425/chain_on",
+          "control": false
+        },
+        {
+          "source": "M425/chain_on",
+          "destination": "M425/pre_gain",
+          "control": false
+        },
+        {
+          "source": "M425/pre_gain",
+          "destination": "M425/drive_in",
+          "control": false
+        },
+        {
+          "source": "M425/drive_in",
+          "destination": "M425/in_switch",
+          "control": false
+        },
+        {
+          "source": "M425/in_switch",
+          "destination": "M425/gain",
+          "control": false
+        },
+        {
+          "source": "M425/select",
+          "destination": "M425/strips",
+          "control": true
+        },
+        {
+          "source": "M425/strips",
+          "destination": "M425/ramp",
+          "control": true
+        },
+        {
+          "source": "M425/strips",
+          "destination": "M425/meter",
+          "control": true
+        },
+        {
+          "source": "M425/ramp",
+          "destination": "M425/gain",
+          "control": true
+        },
+        {
+          "source": "M425/gain",
+          "destination": "M425/drive_out",
+          "control": false
+        },
+        {
+          "source": "M425/drive_out",
+          "destination": "M425/trim_out",
+          "control": false
+        },
+        {
+          "source": "M425/trim_out",
+          "destination": "M425/output",
+          "control": false
+        },
+        {
+          "source": "M425/chain_on",
+          "destination": "M425/output",
+          "control": false
         }
       ]
     }

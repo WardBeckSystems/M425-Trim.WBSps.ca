@@ -1,0 +1,180 @@
+{
+  "format": 1,
+  "devices": [
+    {
+      "device": "M425",
+      "title": "Trim Module",
+      "plugin": "racks",
+      "source": [
+        "rust/src/lib.rs"
+      ],
+      "blocks": [
+        {
+          "id": "input",
+          "label": "INPUT",
+          "role": "input",
+          "does": "Planar audio of the flow, processed in place"
+        },
+        {
+          "id": "chain_on",
+          "label": "CHAIN ON",
+          "role": "switch",
+          "does": "Insert off in the chain: the whole insert is bypassed, pre and post stage included",
+          "parameters": [
+            "racks/m425/on"
+          ]
+        },
+        {
+          "id": "pre_gain",
+          "label": "PRE GAIN",
+          "role": "gain",
+          "does": "Host pre stage (Ward-Beck-Plugin-Core): -20 to +40 dB",
+          "parameters": [
+            "racks/m425/pre_gain_db"
+          ]
+        },
+        {
+          "id": "drive_in",
+          "label": "DRIVE IN",
+          "role": "dynamics",
+          "does": "Soft clip tanh(k x) / tanh(k), k = drive % / 10; none at 0 %",
+          "parameters": [
+            "racks/m425/pre_drive"
+          ]
+        },
+        {
+          "id": "in_switch",
+          "label": "IN",
+          "role": "switch",
+          "does": "IN out: straight through",
+          "parameters": [
+            "racks/m425/insert"
+          ]
+        },
+        {
+          "id": "select",
+          "label": "CHANNEL SELECT",
+          "role": "control",
+          "does": "SEL 0 = ALL, 1 to 64 = one channel: GAIN, MUTE and polarity act on it",
+          "parameters": [
+            "racks/m425/sel"
+          ]
+        },
+        {
+          "id": "strips",
+          "label": "STRIP SETTINGS",
+          "role": "store",
+          "does": "Channel and ALL gain -60 to +24 dB, mute, polarity invert; FINE trimmers +/-1 dB",
+          "parameters": [
+            "racks/m425/gain_db",
+            "racks/m425/mute",
+            "racks/m425/invert",
+            "racks/m425/all_gain_db",
+            "racks/m425/all_mute",
+            "racks/m425/all_invert"
+          ]
+        },
+        {
+          "id": "ramp",
+          "label": "10 MS RAMP",
+          "role": "control",
+          "does": "One signed gain per channel; each change is a straight line 10 ms long"
+        },
+        {
+          "id": "gain",
+          "label": "CHANNEL GAIN",
+          "role": "gain",
+          "does": "Channel times its signed gain (mute = 0, invert = negative), up to 64 channels"
+        },
+        {
+          "id": "meter",
+          "label": "STATUS",
+          "role": "meter",
+          "does": "IN, MUTE and polarity lamps; whole gain of the selection (FINE not included)"
+        },
+        {
+          "id": "drive_out",
+          "label": "DRIVE OUT",
+          "role": "dynamics",
+          "does": "The same soft clip after the module",
+          "parameters": [
+            "racks/m425/out_drive"
+          ]
+        },
+        {
+          "id": "trim_out",
+          "label": "OUTPUT TRIM",
+          "role": "gain",
+          "does": "Host post stage: -20 to +20 dB",
+          "parameters": [
+            "racks/m425/out_db"
+          ]
+        },
+        {
+          "id": "output",
+          "label": "OUTPUT",
+          "role": "output",
+          "does": "The flow after the insert"
+        }
+      ],
+      "connections": [
+        [
+          "input",
+          "chain_on"
+        ],
+        [
+          "chain_on",
+          "pre_gain"
+        ],
+        [
+          "pre_gain",
+          "drive_in"
+        ],
+        [
+          "drive_in",
+          "in_switch"
+        ],
+        [
+          "in_switch",
+          "gain"
+        ],
+        [
+          "select",
+          "strips",
+          "control"
+        ],
+        [
+          "strips",
+          "ramp",
+          "control"
+        ],
+        [
+          "strips",
+          "meter",
+          "control"
+        ],
+        [
+          "ramp",
+          "gain",
+          "control"
+        ],
+        [
+          "gain",
+          "drive_out"
+        ],
+        [
+          "drive_out",
+          "trim_out"
+        ],
+        [
+          "trim_out",
+          "output"
+        ],
+        [
+          "chain_on",
+          "output"
+        ]
+      ]
+    }
+  ]
+}

@@ -15,7 +15,9 @@ Draft, under the development manufacturer identifier 7D. Written by `tools/midi2
 
 ## racks (bucket CONTROL, 19)
 
-Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
+Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State, X-Blocks.
+
+Blocks and connections: [BLOCKS.md](../BLOCKS.md).
 
 | Parameter | Kind |
 |---|---|
@@ -36,5 +38,3 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m425/pre_drive` | number |
 | `racks/m425/pre_gain_db` | number |
 | `racks/m425/sel` | number |
-
-A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.

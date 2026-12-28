@@ -1,5 +1,44 @@
 # M425-Trim.WBSps.ca
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M425 Trim Module
+
+```mermaid
+flowchart LR
+    M425__input(["INPUT"])
+    M425__chain_on{{"CHAIN ON"}}
+    M425__pre_gain[/"PRE GAIN"\]
+    M425__drive_in["DRIVE IN"]
+    M425__in_switch{{"IN"}}
+    M425__select[["CHANNEL SELECT"]]
+    M425__strips[("STRIP SETTINGS")]
+    M425__ramp[["10 MS RAMP"]]
+    M425__gain[/"CHANNEL GAIN"\]
+    M425__meter>"STATUS"]
+    M425__drive_out["DRIVE OUT"]
+    M425__trim_out[/"OUTPUT TRIM"\]
+    M425__output(["OUTPUT"])
+    M425__input --> M425__chain_on
+    M425__chain_on --> M425__pre_gain
+    M425__pre_gain --> M425__drive_in
+    M425__drive_in --> M425__in_switch
+    M425__in_switch --> M425__gain
+    M425__select -.-> M425__strips
+    M425__strips -.-> M425__ramp
+    M425__strips -.-> M425__meter
+    M425__ramp -.-> M425__gain
+    M425__gain --> M425__drive_out
+    M425__drive_out --> M425__trim_out
+    M425__trim_out --> M425__output
+    M425__chain_on --> M425__output
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
