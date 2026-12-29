@@ -5,7 +5,7 @@
 //! Every channel (1 … 64) has its own GAIN (−60 … +24 decibels), MUTE and Ø (polarity); ALL is a master on top of them
 //! (its gain adds, its MUTE mutes every channel, its Ø flips every channel). Each channel's gain is one signed number,
 //! ±10^(decibels/20) or 0, and every change of it (a turn, MUTE, Ø) runs as a straight line over 10 milliseconds, as the M457
-//! PreMix's gains do (`PreMix.WBSps.ca/rust/src/worker.rs` RAMP_SECONDS): never a click, and Ø turns through zero. At
+//! PreMix's gains do (`SUB MODULE - PreMix.WBSps.ca/rust/src/worker.rs` RAMP_SECONDS): never a click, and Ø turns through zero. At
 //! the end of a ramp the gain is the exact target, so a channel with Ø and 0 decibels gives the negated sample, sample for sample.
 //!
 //! FINE L and FINE R are two trimmers, ±1 decibel, added on top of GAIN: on a channel they work on the pair that holds it
