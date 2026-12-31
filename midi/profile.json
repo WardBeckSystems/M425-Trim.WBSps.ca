@@ -30,12 +30,40 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State",
+        "X-State",
+        "X-ParameterList",
+        "X-Blocks",
         "X-Blocks"
       ],
       "parameters": [
         {
+          "path": "inputs/racks/mN-read-N/source",
+          "group": "input",
+          "kind": "text"
+        },
+        {
+          "path": "inputs/racks/mN-read-N/state",
+          "group": "input",
+          "kind": "enum",
+          "options": [
+            "null",
+            "connected",
+            "silent",
+            "active"
+          ]
+        },
+        {
+          "path": "inputs/racks/mN-read-N/level_db",
+          "group": "input",
+          "kind": "number",
+          "min": -120.0,
+          "max": 24.0,
+          "step": 1.0,
+          "unit": "dB"
+        },
+        {
           "path": "racks/m425/all_fine_left_db",
+          "group": "parameter",
           "kind": "number",
           "min": -1.0,
           "max": 1.0,
@@ -44,6 +72,7 @@
         },
         {
           "path": "racks/m425/all_fine_right_db",
+          "group": "parameter",
           "kind": "number",
           "min": -1.0,
           "max": 1.0,
@@ -52,6 +81,7 @@
         },
         {
           "path": "racks/m425/all_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -60.0,
           "max": 24.0,
@@ -60,14 +90,17 @@
         },
         {
           "path": "racks/m425/all_invert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m425/all_mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m425/fine_left_db",
+          "group": "parameter",
           "kind": "number",
           "min": -1.0,
           "max": 1.0,
@@ -76,6 +109,7 @@
         },
         {
           "path": "racks/m425/fine_right_db",
+          "group": "parameter",
           "kind": "number",
           "min": -1.0,
           "max": 1.0,
@@ -84,6 +118,7 @@
         },
         {
           "path": "racks/m425/gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -60.0,
           "max": 24.0,
@@ -92,22 +127,27 @@
         },
         {
           "path": "racks/m425/insert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m425/invert",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m425/mute",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m425/on",
+          "group": "parameter",
           "kind": "bool"
         },
         {
           "path": "racks/m425/out_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 20.0,
@@ -116,6 +156,7 @@
         },
         {
           "path": "racks/m425/out_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -124,6 +165,7 @@
         },
         {
           "path": "racks/m425/pre_drive",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 100.0,
@@ -132,6 +174,7 @@
         },
         {
           "path": "racks/m425/pre_gain_db",
+          "group": "parameter",
           "kind": "number",
           "min": -20.0,
           "max": 40.0,
@@ -140,6 +183,7 @@
         },
         {
           "path": "racks/m425/sel",
+          "group": "parameter",
           "kind": "number",
           "min": 0.0,
           "max": 64.0,
