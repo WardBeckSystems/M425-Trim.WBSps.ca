@@ -52,6 +52,78 @@ M42x range beside the line amplifiers.
 
 Purpose on a job: line up a feed, flip a microphone's polarity, mute a group of channels, without leaving the Tap.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M425 Trim Module
+
+#### What it is for
+
+The M425 lines up the level of a flow before the next module gets it. Use it when a feed is too loud or too quiet, or when one microphone has the wrong polarity. It can also mute a group of channels.
+
+#### How it works
+
+The Audio Tap runs the M425 as an insert on one flow of 1 to 64 channels. The trimmed sound goes into a new flow, named after the source with .Trimmed at the end; the source flow does not change. The keys and knobs work on the channel that the top screen shows. ALL is a master: its gain adds to the gain of each channel, its MUTE mutes all of them and its Ø flips all of them. Each change takes 10 ms, so you hear no click.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. |
+| 2 | **◄ and ►** | Select the channel that the other controls work on: ALL, then CH 1 to CH 64. The top screen shows the selection. |
+| 3 | **Gain screen** | Shows the whole gain of the selected channel, with the gain of ALL added. It shows MUTE when the channel is muted, and the value of L or R while you turn that trimmer. |
+| 4 | **GAIN** | Sets the gain from −60 to +24 dB. It starts at 0 dB. A double-click sets it back. |
+| 5 | **L** | Adds a fine gain to the left channel of the selected pair, or to all left channels at ALL. The range is ±1 dB in steps of 0.01 dB. A double-click centres it. |
+| 6 | **R** | Does the same for the right channel. |
+| 7 | **MUTE** | Silences the selected channel. The key stays in. The red lamp above it lights while the channel, or ALL, is muted. |
+| 8 | **Ø** | Flips the polarity of the selected channel. The amber lamp above it lights while the channel is flipped. |
+| 9 | **VU meter** | Shows the level of the output. 0 VU is −20 dBFS. |
+| 10 | **IN** | Puts the module in or out. Its lamp lights while the module works. When it is out, the sound goes straight through. |
+
+#### How to line up a feed with a tone
+
+1. Ask the sender for a steady tone at the line-up level.
+2. Push the bottom screw, pick the feed at RECEIVER, then push the screw again.
+3. Push IN until its lamp lights.
+4. Step with ◄ or ► until the top screen shows ALL.
+5. Turn GAIN until the VU meter reads 0 VU.
+6. Turn L or R when the two sides differ by less than 1 dB.
+
+**Result:** The needle stands at 0 VU, which is −20 dBFS, and the gain screen shows the correction.
+
+#### How to correct a microphone that is out of polarity
+
+1. Listen to the two microphones in mono.
+2. Step with ► to the channel of the second microphone.
+3. Push Ø and listen again.
+4. Keep the position of Ø that has more bass.
+
+**Result:** The amber lamp shows a flipped channel, and the mono sum is full.
+
+#### How to use the trimmed sound in another module
+
+1. Go to the module that must take the sound.
+2. Open its RECEIVER list.
+3. Pick the flow that has the name of your source and .Trimmed at the end.
+
+**Result:** The other module hears the flow with your gain, MUTE and Ø.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| GAIN turns, but the sound does not change. | You listen to the source flow, or IN is out. | Pick the .Trimmed flow at the listener, and push IN until its lamp lights. |
+| The gain screen shows MUTE, but the MUTE key of the channel is not in. | ALL is muted, and ALL is a master on each channel. | Step to ALL and push MUTE. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+
+#### Good to know
+
+- The bucket has ten M425 modules. Each one works on its own flow.
+- A finger or a pen on L or R opens a bar graph over the whole screen. Touch again to set the value.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

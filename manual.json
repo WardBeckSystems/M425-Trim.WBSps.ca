@@ -1,0 +1,64 @@
+{
+  "modules": [
+    {
+      "model": "M425",
+      "name": "Trim Module",
+      "purpose": "The M425 lines up the level of a flow before the next module gets it. Use it when a feed is too loud or too quiet, or when one microphone has the wrong polarity. It can also mute a group of channels.",
+      "works": "The Audio Tap runs the M425 as an insert on one flow of 1 to 64 channels. The trimmed sound goes into a new flow, named after the source with .Trimmed at the end; the source flow does not change. The keys and knobs work on the channel that the top screen shows. ALL is a master: its gain adds to the gain of each channel, its MUTE mutes all of them and its Ø flips all of them. Each change takes 10 ms, so you hear no click.",
+      "controls": [
+        { "name": "RECEIVER", "where": "In the drawer under the bottom screw", "does": "Selects the flow that the module takes." },
+        { "name": "◄ and ►", "does": "Select the channel that the other controls work on: ALL, then CH 1 to CH 64. The top screen shows the selection.", "match": ["next channel", "previous channel"] },
+        { "name": "Gain screen", "does": "Shows the whole gain of the selected channel, with the gain of ALL added. It shows MUTE when the channel is muted, and the value of L or R while you turn that trimmer.", "match": ["[data-ir-mod] ~ .trm-dm", ".trm-dm:not(.trm-sel .trm-dm)"] },
+        { "name": "GAIN", "does": "Sets the gain from −60 to +24 dB. It starts at 0 dB. A double-click sets it back." },
+        { "name": "L", "does": "Adds a fine gain to the left channel of the selected pair, or to all left channels at ALL. The range is ±1 dB in steps of 0.01 dB. A double-click centres it.", "match": ["fine_left_db"] },
+        { "name": "R", "does": "Does the same for the right channel.", "match": ["fine_right_db"] },
+        { "name": "MUTE", "does": "Silences the selected channel. The key stays in. The red lamp above it lights while the channel, or ALL, is muted.", "match": ["mute"] },
+        { "name": "Ø", "does": "Flips the polarity of the selected channel. The amber lamp above it lights while the channel is flipped.", "match": ["invert"] },
+        { "name": "VU meter", "does": "Shows the level of the output. 0 VU is −20 dBFS.", "match": [".ir-vu", ".ir-vu-lamp"] },
+        { "name": "IN", "does": "Puts the module in or out. Its lamp lights while the module works. When it is out, the sound goes straight through.", "match": ["insert"] }
+      ],
+      "tasks": [
+        {
+          "title": "line up a feed with a tone",
+          "steps": [
+            "Ask the sender for a steady tone at the line-up level.",
+            "Push the bottom screw, pick the feed at RECEIVER, then push the screw again.",
+            "Push IN until its lamp lights.",
+            "Step with ◄ or ► until the top screen shows ALL.",
+            "Turn GAIN until the VU meter reads 0 VU.",
+            "Turn L or R when the two sides differ by less than 1 dB."
+          ],
+          "result": "The needle stands at 0 VU, which is −20 dBFS, and the gain screen shows the correction."
+        },
+        {
+          "title": "correct a microphone that is out of polarity",
+          "steps": [
+            "Listen to the two microphones in mono.",
+            "Step with ► to the channel of the second microphone.",
+            "Push Ø and listen again.",
+            "Keep the position of Ø that has more bass."
+          ],
+          "result": "The amber lamp shows a flipped channel, and the mono sum is full."
+        },
+        {
+          "title": "use the trimmed sound in another module",
+          "steps": [
+            "Go to the module that must take the sound.",
+            "Open its RECEIVER list.",
+            "Pick the flow that has the name of your source and .Trimmed at the end."
+          ],
+          "result": "The other module hears the flow with your gain, MUTE and Ø."
+        }
+      ],
+      "faults": [
+        { "sign": "GAIN turns, but the sound does not change.", "cause": "You listen to the source flow, or IN is out.", "remedy": "Pick the .Trimmed flow at the listener, and push IN until its lamp lights." },
+        { "sign": "The gain screen shows MUTE, but the MUTE key of the channel is not in.", "cause": "ALL is muted, and ALL is a master on each channel.", "remedy": "Step to ALL and push MUTE." },
+        { "sign": "The face is dark and nothing moves.", "cause": "The Audio Tap does not run on this computer.", "remedy": "Start the Ward-Beck Audio Tap." }
+      ],
+      "notes": [
+        "The bucket has ten M425 modules. Each one works on its own flow.",
+        "A finger or a pen on L or R opens a bar graph over the whole screen. Touch again to set the value."
+      ]
+    }
+  ]
+}
