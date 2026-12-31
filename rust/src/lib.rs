@@ -24,7 +24,7 @@
 
 use serde_json::{json, Map, Value};
 
-/// The most channels a flow has. Why: the Tap's racks take 1 … 64 channels (wbs-rackio MAX_CHANNELS).
+/// The most channels a flow has. Why: the Tap's racks take 1 … 64 channels (wbs-rackio MAXIMUM_CHANNELS).
 pub const MOST_CHANNELS: usize = 64;
 /// The lowest GAIN, decibels. Why: the audit's item 2.6 ("GAIN −60 … +24 dB").
 pub const GAIN_LOWEST_DECIBELS: f32 = -60.0;
